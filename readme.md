@@ -10,12 +10,12 @@ Los resultados/entregables de cada ejercicio se encuentra en su carpeta correspo
 | Ejercicio | Enlace                                                                                       |
 | --------- | -------------------------------------------------------------------------------------------- |
 | 1         | [Aplicaciones de IA que uso o he usado](<Entregas/01 Conceptos Basicos de IA/Reflexion.pdf>) |
-| 2         |                                                                                              |
-| 3         |                                                                                              |
-| 4         |                                                                                              |
-| 5         |                                                                                              |
-| 6         |                                                                                              |
-| 7         |                                                                                              |
-| 8         |                                                                                              |
-| 9         |                                                                                              |
-| 10        |                                                                                              |
+| 2         | [Cambiar la ubicación del Wumpus y los pits](<Entregas/02 Agentes 1/Reporte.md>)                                                                                             |
+| 3         | [Descripción PEAS de agentes inteligentes]                                                                                             |
+| 4         | [Comparar BFS, UCS, DFS, DLS e IDS en el mapa de Rumania]                                                                                             |
+| 5         | [Comparar Greedy y $A^*$ en el mapa de Rumania]                                                                                             |
+| 6         | [Más capas en el perceptrón multicapa (Iris)]                                                                                             |
+| 7         | [Separar los blobs y volver a elegir $k$]                                                                                             |
+| 8         | [Q-learning en Cliff Walking]                                                                                             |
+| 9         | [Encadenamiento en la biblioteca]                                                                                             |
+| 10        | [Cambiar la imagen de predicción en YOLO]                                                                                             |
