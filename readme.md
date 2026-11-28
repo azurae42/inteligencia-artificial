@@ -7,11 +7,11 @@ Los resultados/entregables de cada ejercicio se encuentra en su carpeta correspo
 ## Entregas
 
 
-| Ejercicio | Enlace                                                                                       |
+| Tarea | Enlace                                                                                       |
 | --------- | -------------------------------------------------------------------------------------------- |
 | 1         | [Aplicaciones de IA que uso o he usado](<Entregas/01 Conceptos Basicos de IA/Reflexion.pdf>) |
 | 2         | [Cambiar la ubicación del Wumpus y los pits](<Entregas/02 Agentes 1/Reporte.md>)                                                                                             |
-| 3         | [Descripción PEAS de agentes inteligentes]                                                                                             |
+| 3         | [Descripción PEAS de agentes inteligentes](<Entregas/03 Agentes 2/PEAS.md>)                                                                                             |
 | 4         | [Comparar BFS, UCS, DFS, DLS e IDS en el mapa de Rumania]                                                                                             |
 | 5         | [Comparar Greedy y $A^*$ en el mapa de Rumania]                                                                                             |
 | 6         | [Más capas en el perceptrón multicapa (Iris)]                                                                                             |

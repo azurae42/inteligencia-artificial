@@ -1,4 +1,4 @@
-# Agentes - Ejercicio 1.
+# Tarea 2: Agentes, Ejercicio 1. Cambiar la ubicación del Wumpus y los pits
 
 ## Diagrama de la cueva
 
