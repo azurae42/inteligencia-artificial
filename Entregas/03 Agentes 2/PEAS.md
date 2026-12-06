@@ -1,56 +1,95 @@
 # Tarea 3: Agentes, Ejercicio 2. Descripción de PEAS de agentes inteligentes.
 
 ### 1. Asistente virtual de voz
-- **Performance:** ...
-- **Environment:** ...
-- **Actuators:** ...
-- **Sensors:** ...
+
+- **Performance:**
+Reconocer el/los comandos vocalizados por el usuario con precisión, y completar las tareas/acciones correspondientes de forma correcta.
+
+- **Environment:**
+Fisicamente, en una habitación (recámara, cocina, oficina, etc.). Conexión a internet.
+
+- **Actuators:**
+Bocinas. API's para realizar notas, mensajería/email, alarmas, eventos en calendario, etc.
+
+- **Sensors:**
+Micrófono(s). Botones de volumen, para ensordecer, etc. API's para solicitar información de provedores de información del clima, noticias, servicio de calendario. 
+
 
 ### 2. Robot aspirador doméstico
-- **Performance:** ...
-- **Environment:** ...
-- **Actuators:** ...
-- **Sensors:** ...
+- **Performance:**
+Limpieza profunda de un espacio. Cobertura de limpieza sobre todo el espacio posible.
+
+- **Environment:**
+El piso de una habitación o espacio físico.
+
+- **Actuators:**
+Cepillos, escobillas, motores para moverse sobre el piso.
+
+- **Sensors:**
+Cámaras, cámaras/sensores infrarojos, micrófonos.
 
 
 ### 3. Sistema de recomendación de streaming
-- **Performance:** ...
-- **Environment:** ...
-- **Actuators:** ...
-- **Sensors:** ...
+- **Performance:**
+Las películas o series recomendadas son del interés o agrado del usuario.
+
+- **Environment:**
+
+- **Actuators:**
+
+- **Sensors:**
 
 
 ### 4. Vehículo autónomo en ciudad
-- **Performance:** ...
-- **Environment:** ...
-- **Actuators:** ...
-- **Sensors:** ...
+- **Performance:**
+Completa los viajes en tiempo y forma. Ofrece una experiencia de viaje agradable para los usuarios.
+
+- **Environment:**
+Calles/avenidas/carreteras/estacionamientos en la ciudad.
+
+- **Actuators:**
+Acelerador, frenos.
+
+- **Sensors:**
+Sistemas LiDAR, sensores de proximidad, cámaras, GPS, velocímetro, tacómetro, combustible/bateria restante.
 
 
 ### 5. Agente de trading algorítmico en bolsa
-- **Performance:** ...
-- **Environment:** ...
-- **Actuators:** ...
-- **Sensors:** ...
+- **Performance:**
+
+- **Environment:**
+
+- **Actuators:**
+
+- **Sensors:**
 
 
 ### 6. Sistema de diagnóstico médico asistido por IA
-- **Performance:** ...
-- **Environment:** ...
-- **Actuators:** ...
-- **Sensors:** ...
+- **Performance:**
+
+- **Environment:**
+
+- **Actuators:**
+
+- **Sensors:**
 
 
 ### 7. Dron de inspección de infraestructura
-- **Performance:** ...
-- **Environment:** ...
-- **Actuators:** ...
-- **Sensors:** ...
+- **Performance:**
+
+- **Environment:**
+
+- **Actuators:**
+
+- **Sensors:**
 
 
 ### 8. Agente jugador de ajedrez
-- **Performance:** ...
-- **Environment:** ...
-- **Actuators:** ...
-- **Sensors:** ...
+- **Performance:**
+
+- **Environment:**
+
+- **Actuators:**
+
+- **Sensors:**
 
