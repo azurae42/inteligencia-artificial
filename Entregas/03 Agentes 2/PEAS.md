@@ -56,6 +56,7 @@ Sistemas LiDAR, sensores de proximidad, cámaras, GPS, velocímetro, tacómetro,
 
 ### 5. Agente de trading algorítmico en bolsa
 - **Performance:**
+El portafolio de inversiones tiene un rendimiento positivo a largo y mediano plazo.
 
 - **Environment:**
 
@@ -66,7 +67,7 @@ Sistemas LiDAR, sensores de proximidad, cámaras, GPS, velocímetro, tacómetro,
 
 ### 6. Sistema de diagnóstico médico asistido por IA
 - **Performance:**
-
+Identifica correctamente los 
 - **Environment:**
 
 - **Actuators:**
@@ -76,6 +77,7 @@ Sistemas LiDAR, sensores de proximidad, cámaras, GPS, velocímetro, tacómetro,
 
 ### 7. Dron de inspección de infraestructura
 - **Performance:**
+Detectar con certeza y exactitud puntos de fallo estructural.
 
 - **Environment:**
 
@@ -86,10 +88,13 @@ Sistemas LiDAR, sensores de proximidad, cámaras, GPS, velocímetro, tacómetro,
 
 ### 8. Agente jugador de ajedrez
 - **Performance:**
-
+Conseguir la victoria contra el oponente en el menor número de movimientos y con la menor cantidad de piezas propias perdidas
+.
 - **Environment:**
+Tablero de ajedrez, 8x8 casillas.
 
 - **Actuators:**
+Realizar un movimiento, nombrándolo ej. Nc6: caballo (**K**night) a C-6, Rxg4: torre (**R**ook) toma en G-4.
 
 - **Sensors:**
-
+Estado del tablero, lista de movimientos previos y turno con o sin reloj.
