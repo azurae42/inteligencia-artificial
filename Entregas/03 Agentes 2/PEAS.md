@@ -65,25 +65,33 @@ Bases de datos, calificaciones de películas/series, perfiles de usuarios, métr
 
 ### 4. Vehículo autónomo en ciudad
 #### Performance:
-Completa los viajes en tiempo y forma. Ofrece una experiencia de viaje agradable para los usuarios.
+Completa los viajes en tiempo y forma. Ofrece una experiencia de viaje agradable para los usuarios. Sigue las normas de tránsito locales y evita percances.
 
 #### Environment:
-Calles/avenidas/carreteras/estacionamientos en la ciudad.
+Calles/avenidas/carreteras/estacionamientos en la ciudad. En otras palabras, el *mundo real*. 
 
-- **
+Existe una infinidad de factores, observables o no, 
+
+- **Parcialmente observable**. Los mismos sensores tienen sus propias limitaciones.
+- **Estocástico**. Hay una infinidad de factores que dan lugar a la impredictibilidad del entorno.
+- **Secuencial**. La conducción requiere tomar muchas decisiones, a largo plazo (elegir la ruta principal a tomar), mediano plazo (tomar el carril correspondiente antes de dar vuelta), y corto plazo (frenar al ver que un peatón cruza la calle desprevenido).
+- **Dinámico**. El tráfico se encuentra en constante movimiento.
+- **Continuo**. Se trata del mundo real.
+- **Multi-Agente**. El agente comparte las calles con otros conductores, principalmente humanos, notoriamente conocidos por no ser siempre *racionales*.
 
 #### Actuators:
-Acelerador, frenos.
+Acelerador, frenos, dirección, cambios de marcha (si aplica), cláxon. Luces: altas, cuartos, intermitentes, direccionales.
 
 #### Sensors:
-Sistemas LiDAR, sensores de proximidad, cámaras, GPS, velocímetro, tacómetro, combustible/bateria restante.
+Sistemas LiDAR, sensores de proximidad, cámaras, GPS, velocímetro, tacómetro, combustible/bateria restante, presión de llantas, aceite, etc.
 
 
 ### 5. Agente de trading algorítmico en bolsa
 #### Performance:
-El portafolio de inversiones tiene un rendimiento positivo a largo y mediano plazo.
+El portafolio de inversiones tiene un rendimiento positivo a largo y mediano plazo. Minimiza riesgos y pérdidas.
 
 #### Environment:
+
 
 #### Actuators:
 
