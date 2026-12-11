@@ -3,16 +3,16 @@
 ### 1. Asistente virtual de voz (en un altavoz inteligente)
 
 #### Performance:
-Reconocer el/los comandos vocalizados por el usuario con precisión, y completar las tareas/acciones correspondientes de forma correcta.
+Reconocer el/los comandos vocalizados por el usuario sin equivocarse, y completar las tareas/acciones correspondientes sin demora tal como indican las ordenes del usuario.
 
 #### Environment:
 El entorno principal es físicamente escuchando en una habitación (recámara, cocina, oficina, etc.). También tiene acceso a algunas aplicaciones a través de una conexión a internet.
 
 Analizando el entorno principal, la bocina se encontraría estática en una habitación, escuchando a través del micrófono a espera de la palabra de activación. *Podríamos decir que el entorno es el canal de audio que recibe*.
 
-- **Completamente observable**. El canal de audio recibido por el micrófono provee toda la información que necesita para actuar.
-- **No determinista**. Las acciones del agente no tienen efecto sobre el entorno o lo alteran en alguna forma.
-- **Episódico**. Existe una forma simple de abstraer el agente:está en reposo hasta escuchar la palabra de activación, entonces recibe una instrucción, si es un comando válido lo realiza (ej. anota en mi calendario una junta a las 12 p.m.) y vuelve a su estado de reposo. Si no fuera un comando válido o "no alcanza a entender", simplemente lo ignora y regresa a su estado de reposo.
+- **Parcialmente observable**. El canal de audio recibido por el micrófono puede recoger ruido de fondo, que junto con otros factores ambientales pueden obstaculizar el reconocimiento de comandos.
+- **Estocástico**. El entorno es parte del *mundo real*. Por ejemplo, no se puede predecir lo que vaya a decir el usuario, o qué otro ruido puede surgir del entorno.
+- **Episódico**. Existe una forma simple de abstraer el agente: está en reposo hasta escuchar la palabra de activación, entonces recibe una instrucción, si es un comando válido lo realiza (ej. anota en mi calendario una junta a las 12 p.m.) y vuelve a su estado de reposo. Si no fuera un comando válido o "no alcanza a entender", simplemente lo ignora y regresa a su estado de reposo.
 - **Dinámico** y **Continuo**. El ambiente acústico en la habitación sigue cambiando, independientemente del estado del agente.
 - **Único agente**.
 
@@ -30,28 +30,38 @@ Limpieza profunda de un espacio. Cobertura de limpieza sobre todo el espacio pos
 #### Environment:
 El piso de una habitación.
 
-- Parcialmente observable. El agente únicamente podría "ver" a través de sus propias cámaras, pudiendo ser obstaculizada fácilmente.
-- Estocástico. Pueden intervenir personas, mascotas, otros vehículos o dispositivos, incluso incidentes como un vaso tirado por accidente.
-- Secuencial.
-- Dinámico
+- **Parcialmente observable**. Asumiendo que se usan cámaras, el agente sólo puede ver un área límitada de la totalidad del espacio que conforma su entorno.
+- **Estocástico** y **Dinámico**. El entorno forma parte del *mundo real*. Pueden intervenir personas, mascotas, otros vehículos o dispositivos. El agarre de las llantas 
+- **Secuencial**. Las acciones que el agente realice (limpiar una zona) afectan en las decisiones futuras (buscar otras zonas que **no** haya limpiado antes).
+- **Contínuo**. El agente constantemente tiene que tomar decisiones sobre su movimiento y acciones a tomar *en el mundo real* basándose en la entrada constante de sus sensores (cámaras, sensores infrarojos, etc.).
+- **Único agente**. Puede ser multiagente cooperativo si se llegan a desplegar múltiples roombas en una misma habitación/edificio.
 
 #### Actuators:
-Cepillos, escobillas, motores para moverse sobre el piso.
+Cepillos, escobillas, aspiradora, motores y llantas para moverse sobre el piso, bocinas para alertar sobre su precencia.
 
 #### Sensors:
-Cámaras, cámaras/sensores infrarojos, micrófonos.
+Cámaras, cámaras/sensores infrarojos, sensores de choque, micrófonos.
 
 
 ### 3. Sistema de recomendación de streaming
 #### Performance:
-Las películas o series recomendadas son del interés o agrado del usuario.
+Las películas o series recomendadas son del interés o agrado del usuario. Más concretamente, el usuario califica positivamente la recomendación, y/o sostiene un alto índice de retención.
 
 #### Environment:
+Virtual. Acceso a bases de datos con datos sobre los usuarios suscritos al servicio (incluyendo el usuario específico como objetivo), películas y series disponibles, así como sus reseñas/calificaciones recibidas.
+
+- **Parcialmente observable**. Tiene acceso a *todos* los datos que han sido recolectados con el fin de generar las recomendaciones. Sin embargo, esta información es limitada. Sólo puede hacer inferencias. En pocas palabras, el agente **no puede leer la mente** del usuario. Ni siquiera puede saber si el perfil está operado por una sola persona, o son varios usuarios.
+- **Estocástico**. Lo que termine haciendo, así como sus gustos particulares, son aspectos impredecibles. ej. aunque superficialmente puedan parecer similares, a alguien puede gustarle mucho Star Wars y detestar/no importarle Dune, o vice versa.
+- **Secuencial**. Cada recomendación y la subsequente retroalimentación de esta va formando un perfil de los gustos del usuario.
+- **Dinámico**. Incluso mientras se emite una lista de recomendaciones, la fluctuación de los temas en tendencia es altísima.
+- **Discreto**. El agente trabaja con un conjunto finito de series y películas que recomendar, al igual que las métricas de retroalimentación con las que puede contar (like/dislike, 1-5 estrellas).
+- **Único agente**.
 
 #### Actuators:
+Notificaciones, empujar una entrada hacia la lista de "recomendados" del usuario, mostrar el tráiler/póster de una película/serie en la pantalla de inicio.
 
 #### Sensors:
-
+Bases de datos, calificaciones de películas/series, perfiles de usuarios, métricas de *engagement*. Correlación de datos de los usuarios y las películas que suelen calificar más alto o tener mayor índice de *engagement*.
 
 ### 4. Vehículo autónomo en ciudad
 #### Performance:
@@ -59,6 +69,8 @@ Completa los viajes en tiempo y forma. Ofrece una experiencia de viaje agradable
 
 #### Environment:
 Calles/avenidas/carreteras/estacionamientos en la ciudad.
+
+- **
 
 #### Actuators:
 Acelerador, frenos.
