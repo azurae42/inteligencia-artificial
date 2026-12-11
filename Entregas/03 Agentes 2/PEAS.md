@@ -77,7 +77,7 @@ Existe una infinidad de factores, observables o no,
 - **Secuencial**. La conducción requiere tomar muchas decisiones, a largo plazo (elegir la ruta principal a tomar), mediano plazo (tomar el carril correspondiente antes de dar vuelta), y corto plazo (frenar al ver que un peatón cruza la calle desprevenido).
 - **Dinámico**. El tráfico se encuentra en constante movimiento.
 - **Continuo**. Se trata del mundo real.
-- **Multi-Agente**. El agente comparte las calles con otros conductores, principalmente humanos, notoriamente conocidos por no ser siempre *racionales*.
+- **Multi agente**. El agente comparte las calles con otros conductores, principalmente humanos, notoriamente conocidos por no ser siempre *racionales*.
 
 #### Actuators:
 Acelerador, frenos, dirección, cambios de marcha (si aplica), cláxon. Luces: altas, cuartos, intermitentes, direccionales.
@@ -91,34 +91,53 @@ Sistemas LiDAR, sensores de proximidad, cámaras, GPS, velocímetro, tacómetro,
 El portafolio de inversiones tiene un rendimiento positivo a largo y mediano plazo. Minimiza riesgos y pérdidas.
 
 #### Environment:
-
+- **Parcialmente observable**, **Estocástico**, **Dinámico** y **Continuo**. Los valores cambian *constantemente*, en torno a una infinidad de factores imposibles de contabilizar. Uno de los entornos más impredecibles que existen.
+- **Secuencial**. Las adquisiciones y ventas pasadas absolutamente alteran las decisiones a tomar en el futuro.
+- **Muti-Agente**. Compite contra otros brokers y traders.
 
 #### Actuators:
+Realizar órdenes de compra/venta de activos.
 
 #### Sensors:
+Rendimiento del portafolio, canales de noticias financieras relevantes. Estado de la bolsa.
 
 
 ### 6. Sistema de diagnóstico médico asistido por IA
 #### Performance:
-Identifica correctamente el cuadro de síntomas del paciente, y realiza un diagnóstico preliminar 
+Identifica correctamente el cuadro de síntomas del paciente (minimiza falsos positivos/negativos), recomienda tratamientos que ayudan a la mejoría del paciente, manteniendo los costos al mínimo evitando pruebas/tratamientos excesivos o innecesarios.
 
 #### Environment:
+- **Parcialmente observable**. Del estado del paciente sólo se puede conocer lo descrito por los resultados de las pruebas.
+- **Estocástico**. Tratar una enfermedad puede presentar complicaciones y/o efectos impredecibles.
+- **Secuencial**. Las pruebas y diagnósticos ya realizados contribuyen a llegar a un diagnóstico más completo descartando posibilidades (diagnóstico diferencial).
+- **Dinámico**. La condición del paciente siempre está en desarrollo.
+- **Único agente**. Únicamente colabora con el doctor.
 
 #### Actuators:
+Pantalla, donde sugiere tratamientos, pruebas y posibles diagnósticos con los datos ingresados hasta el momento.
 
 #### Sensors:
-
+Entrada del doctor al que asiste. Resultados de laboratorio y otros diagnósticos o pruebas.
 
 ### 7. Dron de inspección de infraestructura
 #### Performance:
-Detectar con certeza y exactitud puntos de fallo estructural. Posiblemente calificarlos en una escala de urgencia/gravedad.
+Detectar con certeza y exactitud puntos de fallo estructural en un edificio o estructura. Posiblemente calificarlos en una escala de urgencia/gravedad. Evita colisiones durante la inspección y mantiene el consumo de batería/tiempo de vuelo al mínimo.
 
 #### Environment:
+Opera en el espacio alrededor o adentro de un edificio/estructura.
+
+- **Parcialmente observable**. Incluso los sensores con los que cuenta tienen sus propias limitaciones.
+- **Estocástico**. Factores impredecibles durante el vuelo, como la velocidad del viento, rachas fuertes, cambio repentino del clima, además de la posible inestabilidad de la estructura que se está explorando.
+- **Secuencial**.
+- **Dinámico**.
+- **Continuo**.
+- **Único agente**.
 
 #### Actuators:
+Rotores para el vuelo. Reflectores de alta potencia. Luces de navegación, anticolisión y auxiliares. Transmisor para alertas y generación de reportes. Bocina auxiliar.
 
 #### Sensors:
-
+Cámara(s) de alta definición, sensor infrarojo, sistema LiDAR, Telémetro láser. Dependiendo de la ocasión: detectores de gases/calidad del aire, cámaras termográficas, cámaras multiespectrales, entre otras cargas más especializadas.
 
 ### 8. Agente jugador de ajedrez
 #### Performance:
@@ -127,8 +146,15 @@ Llegar a condición de Jaquemate contra el oponente en el menor número de movim
 #### Environment:
 Tablero de ajedrez, 8x8 casillas.
 
+- **Completamente observable**. Se puede ver todo el tablero y todas las piezas.
+- **Deterministico**. El siguiente estado del tablero depende del estado actual y del movimiento que se realice.
+- **Estático** sin reloj, **semidinámico** con él.
+- **Secuencial**. Cada movimiento repercute en el flujo del juego.
+- **Discreto**. Hay un número finito de movimientos legales y estados del tablero.
+- **Multi agente**. Hay un oponente.
+
 #### Actuators:
-Realizar un movimiento, nombrándolo ej. Nc6: caballo (**K**night) a C-6, Rxg4: torre (**R**ook) toma en G-4.
+Realizar un movimiento (legal). 
 
 #### Sensors:
 Estado del tablero, lista de movimientos previos y turno con o sin reloj.
