@@ -91,7 +91,7 @@ for node in G.nodes():
         node_colors.append("#ECEFF1")  # Unchosen branches
 
 nx.draw_networkx_nodes(
-    G, pos, node_color=node_colors, node_size=1300, edgecolors="#263238", linewidths=1.5, ax=ax
+    G, pos, node_color=node_colors, node_size=1300, edgecolors="#2632381A", linewidths=1.5, ax=ax
 )
 
 nx.draw_networkx_edges(
@@ -109,7 +109,7 @@ nx.draw_networkx_edges(
 
 # Node labels with h(n)
 labels = {city: f"{city}\n(h={h_values[city]})" for city in G.nodes()}
-label_pos = {k: (v[0], v[1] + 0.28) for k, v in pos.items()}
+label_pos = {k: (v[0], v[1]) for k, v in pos.items()}
 nx.draw_networkx_labels(G, label_pos, labels=labels, font_size=8.5, font_weight="bold", ax=ax)
 
 # Edge labels (km)
