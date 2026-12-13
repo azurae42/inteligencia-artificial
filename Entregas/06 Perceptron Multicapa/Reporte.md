@@ -1,4 +1,4 @@
-# Tarea 6: Perceptrón multicapa — Comparativa de profundidad en Iris
+# Tarea 6: Perceptrón multicapa. Más capas en el perceptrón multicapa (Iris)
 
 ## 1. Configuración experimental
 

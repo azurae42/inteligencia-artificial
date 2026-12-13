@@ -14,7 +14,7 @@ Los resultados/entregables de cada ejercicio se encuentra en su carpeta correspo
 | 3         | [Descripción PEAS de agentes inteligentes](<Entregas/03 Agentes 2/PEAS.md>)                                                                                             |
 | 4         | [Comparar BFS, UCS, DFS, DLS e IDS en el mapa de Rumania](<Entregas/04 Busqueda No Informada/Reporte.md>)                                                                                             |
 | 5         | [Comparar Greedy y $A^*$ en el mapa de Rumania](<Entregas/05 Busqueda Informada/Reporte.md>)                                                                                             |
-| 6         | [Más capas en el perceptrón multicapa (Iris)]                                                                                             |
+| 6         | [Más capas en el perceptrón multicapa (Iris)](<Entregas/06 Perceptron Multicapa/Reporte.md>)                                                                                             |
 | 7         | [Separar los blobs y volver a elegir $k$]                                                                                             |
 | 8         | [Q-learning en Cliff Walking]                                                                                             |
 | 9         | [Encadenamiento en la biblioteca]                                                                                             |
