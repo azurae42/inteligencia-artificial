@@ -1,0 +1,69 @@
+==== 02_heuristics.py (to: Hirsova) ====
+Heuristic: Euclidean distance to Hirsova (map coordinates)
+
+  h(n)  city
+      0  Hirsova  <- goal
+     64  Eforie
+     78  Urziceni
+     97  Vaslui
+    136  Bucharest
+    168  Iasi
+    178  Giurgiu
+    215  Pitesti
+    227  Neamt
+    249  Fagaras
+    288  Craiova
+    307  Rimnicu Vilcea
+    344  Sibiu
+    366  Mehadia
+    370  Lugoj  <- start
+    373  Drobeta
+    444  Timisoara
+    460  Oradea
+    463  Zerind
+    465  Arad
+
+==== 03_greedy_best_first_search.py ====
+Problem:   Lugoj → Hirsova
+Heuristic: Euclidean distance to Hirsova (map coordinates)
+Status:    success
+Path:      Lugoj → Mehadia → Drobeta → Craiova → Pitesti → Bucharest → Urziceni → Hirsova
+Depth:     7 roads
+Cost:      687 km
+
+  city                  g     h     f
+  Lugoj                    0   370   370
+  Mehadia                 70   366   436
+  Drobeta                145   373   518
+  Craiova                265   288   553
+  Pitesti                403   215   618
+  Bucharest              504   136   640
+  Urziceni               589    78   667
+  Hirsova                687     0   687
+
+Expanded:  7 nodes
+Generated: 20 nodes
+Frontier:  max size 6
+
+==== 04_a_star_search.py ====
+Problem:   Lugoj → Hirsova
+Heuristic: Euclidean distance to Hirsova (map coordinates)
+Status:    success
+Path:      Lugoj → Mehadia → Drobeta → Craiova → Pitesti → Bucharest → Urziceni → Hirsova
+Depth:     7 roads
+Cost:      687 km
+
+  city                  g     h     f
+  Lugoj                    0   370   370
+  Mehadia                 70   366   436
+  Drobeta                145   373   518
+  Craiova                265   288   553
+  Pitesti                403   215   618
+  Bucharest              504   136   640
+  Urziceni               589    78   667
+  Hirsova                687     0   687
+
+Expanded:  8 nodes
+Generated: 22 nodes
+Frontier:  max size 6
+
