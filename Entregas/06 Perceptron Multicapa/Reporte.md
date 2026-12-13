@@ -13,21 +13,21 @@
     - **Extendida ($4 \times 3 \times 3 \times 3 \times 3$):** `sigmoid` en las 3 capas ocultas y `softmax` en la capa de salida (`layer4`), siguiendo la indicación vista en clase (51 parámetros entrenables).
 - **Entorno:** Google Colab (las evidencias del entorno se encuentran en el apartado de [evidencias y adjuntos](#5-evidencias-y-adjuntos).
 
-## 2. Gráficas de error
+## 2. Gráficas de error y `model.summary()`
 
-### NumPy, $4 \times 3 \times 3$
+### Implementación manual en NumPy
 
-![NumPy, $4 \times 3 \times 3$](<01_original_plot.png>)
+| Topografía $4 \times 3 \times 3$ | Topografía $4 \times 3 \times 3 \times 3 \times 3$ |
+| :---: | :---: |
+| ![NumPy, $4 \times 3 \times 3$](<01_original_plot.png>) | ![NumPy, $4 \times 3 \times 3 \times 3 \times 3$](<01_addedLayers_plot.png>) |
 
-### NumPy, $4 \times 3 \times 3 \times 3 \times 3$
+### Implementación con Keras
 
-![NumPy, $4 \times 3 \times 3 \times 3 \times 3$](<01_addedLayers_plot.png>)
+| Topografía $4 \times 3 \times 3$ | Topografía $4 \times 3 \times 3 \times 3 \times 3$ |
+| :---: | :---: |
+| ![Keras, $4 \times 3 \times 3$](<02_original_plot.png>) | ![Keras, $4 \times 3 \times 3 \times 3 \times 3$](<02_addedLayers_plot.png>) |
 
-### Keras, $4 \times 3 \times 3$
-
-![Keras, $4 \times 3 \times 3$](<02_original_plot.png>)
-
-#### `model.summary()`
+#### `model.summary()` de Keras $4 \times 3 \times 3$
 
 ```
 Model: "sequential"
@@ -47,11 +47,7 @@ Model: "sequential"
  Non-trainable params: 0 (0.00 B)
 ```
 
-### Keras, $4 \times 3 \times 3 \times 3 \times 3$
-
-![Keras, $4 \times 3 \times 3 \times 3 \times 3$](<02_addedLayers_plot.png>)
-
-#### `model.summary()`
+#### `model.summary()` de Keras $4 \times 3 \times 3 \times 3 \times 3$
 
 ```
 Model: "sequential"
@@ -102,7 +98,7 @@ La red original bajó sin problemas por debajo de `0.1` (`~0.07` en la época 50
 
 Sin embargo, en algunas ejecuciones ni siquiera alcanzaba a salir de la meseta, terminando las 500 épocas con un error estancado en `~0.67`.
 
-#### Notebook 02. Keras
+#### Notebook 02. Implementación con Keras
 
 Los resultados fueron mucho más estables entre corridas, pero mantuvieron exactamente la misma tendencia. La red original arrancó cerca de `0.24`, bajó rápido hacia `0.215` alrededor de la época 40 y luego descendió de forma casi recta hasta `~0.159`. La versión profunda (con `softmax` en la salida) cayó ligeramente en las primeras 80 épocas y se quedó completamente plana de forma asintótica en `~0.222`, sin lograr bajar de ese umbral salvo en raras ocasiones con pesos iniciales muy favorables.
 
