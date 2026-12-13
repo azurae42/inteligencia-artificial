@@ -23,30 +23,33 @@
 
 ## 3. Análisis y observaciones
 
-### 3.1. Comparación entre BFS y UCS: optimalidad en saltos vs. optimalidad en distancia
-Para la instancia **Zerind → Urziceni**, **BFS** y **UCS** devuelven caminos distintos porque optimizan métricas diferentes:
+### Comparativa general y el reto de rutas distintas (BFS vs. UCS)
 
-* **BFS (Búsqueda en Anchura):** Encuentra el camino con el **menor número de carreteras (5 saltos)**: `Zerind → Arad → Sibiu → Fagaras → Bucharest → Urziceni`, con un costo total de **610 km** (expandiendo 9 nodos y generando 25). Al emplear una cola FIFO, BFS explora nivel por nivel y se detiene en cuanto alcanza la meta a profundidad 5, sin considerar la longitud individual de cada tramo (como el segmento largo `Fagaras → Bucharest` de 211 km).
-* **UCS (Búsqueda de Costo Uniforme):** Encuentra el camino óptimo en **distancia total (578 km)** mediante la ruta `Zerind → Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest → Urziceni`, aun cuando requiere **6 carreteras** (un salto adicional) y mayor esfuerzo computacional (13 nodos expandidos y 35 generados). Como UCS ordena su frontera por costo acumulado $g(n)$, descarta temporalmente el salto directo por Fagaras ($75 + 140 + 99 + 211 = 525\text{ km}$ hasta Bucharest) al descubrir que el desvío por Rimnicu Vilcea y Pitesti llega a Bucharest con menor costo acumulado ($75 + 140 + 80 + 97 + 101 = 493\text{ km}$), ahorrando **32 km** en el trayecto final hacia Urziceni ($493 + 85 = 578\text{ km}$ vs. $525 + 85 = 610\text{ km}$).
+En esta instancia (`Zerind` → `Urziceni`), **BFS y UCS no devolvieron el mismo camino**, lo cual deja muy clara la diferencia entre optimizar cantidad de saltos y optimizar distancia real.
 
-### 3.2. Coincidencia entre IDS y BFS en profundidad y ruta
-**IDS (Búsqueda en Profundidad Iterativa)** finaliza en `last_limit=5` y devuelve exactamente la misma ruta (`Zerind → Arad → Sibiu → Fagaras → Bucharest → Urziceni`), profundidad (**5 carreteras**) y costo (**610 km**) que **BFS**. 
+* **BFS** encontró la ruta `Zerind → Arad → Sibiu → Fagaras → Bucharest → Urziceni` con **5 carreteras** y un costo de **610 km**. Como expande por niveles, se detuvo en cuanto encontró la primera conexión hacia Urziceni pasando por Fagaras.
+* **UCS** tomó una desviación en Sibiu y devolvió `Zerind → Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest → Urziceni`. Aunque requiere **6 carreteras** (un tramo más que BFS), su costo total baja a **578 km**. Esto pasa porque el tramo `Sibiu → Fagaras → Bucharest` suma 310 km, mientras que dar la vuelta por `Rimnicu Vilcea → Pitesti → Bucharest` suma apenas 278 km. Al priorizar el menor costo acumulado $g(n)$, UCS sacrificó profundidad para garantizar la ruta más corta en kilómetros.
 
-Esto ocurre porque IDS ejecuta búsquedas en profundidad acotadas incrementando el límite de uno en uno (`limit = 0, 1, 2, 3, 4, 5`). Al agotar completamente cada nivel antes de avanzar al siguiente, garantiza hallar la solución más superficial en cantidad de aristas, heredando la optimalidad en número de saltos de BFS. Sin embargo, debido a que reinicia el árbol desde la raíz en cada iteración, IDS fue el algoritmo que más trabajo computacional realizó en esta instancia (**28 nodos expandidos** y **75 generados**, frente a los 9 expandidos y 25 generados de BFS).
+### Coincidencia entre IDS y BFS (y el costo de re-explorar)
 
-### 3.3. Comportamiento de DFS frente a BFS y UCS
-Aunque **DFS (Búsqueda en Profundidad)** no ofrece garantías de optimalidad en saltos ni en kilómetros, en esta instancia específica devolvió el mismo camino de **5 carreteras** y **610 km** que BFS (expandiendo 11 nodos y generando 29). 
+Como era de esperarse, **IDS terminó encontrando exactamente la misma ruta y profundidad que BFS** (5 carreteras y 610 km), deteniéndose en `last_limit=5`. Al ir aumentando el límite de profundidad de uno en uno, se asegura de encontrar la solución más superficial igual que BFS.
 
-En general, DFS puede devolver caminos considerablemente más largos sobre el mismo grafo porque explora una rama hasta el fondo antes de retroceder (*backtracking*), dependiendo totalmente del orden en que se expanden los vecinos. En este caso particular, la expansión en orden alfabético favoreció la trayectoria `Arad → Sibiu → Fagaras → Bucharest → Urziceni` antes de agotar ramas alternativas más profundas.
+Sin embargo, el costo computacional es muy distinto: mientras BFS expandió apenas **9 nodos** (25 generados), IDS tuvo que expandir **28 nodos** (75 generados) y mantuvo una frontera máxima de 9. Aunque ahorra memoria frente a BFS en grafos más grandes, en este mapa pequeño se nota bastante el trabajo extra de volver a generar y expandir los niveles superiores en cada iteración.
 
-### 3.4. Transición de DLS según el límite de profundidad (`--limit`)
-Las pruebas con **DLS (Búsqueda en Profundidad Limitada)** demuestran la sensibilidad del algoritmo frente al parámetro de profundidad máxima:
+### Comportamiento de DFS
 
-* **Límites insuficientes (`limit=3` y `limit=4`):** El algoritmo termina con estado `cutoff` (expandiendo 6 y 13 nodos respectivamente). Dado que la solución más corta en aristas desde Zerind hasta Urziceni tiene profundidad 5, cualquier tope estrictamente menor impide alcanzar la meta.
-* **Límite suficiente (`limit=5`):** En cuanto el límite iguala la profundidad mínima de la solución (**5 carreteras**), DLS pasa de `cutoff` a `success`, encontrando la ruta de 610 km.
-* **Límite holgado (`limit=6`):** Mantiene el estado `success` con la misma ruta y costo, aunque aumenta ligeramente las expansiones (de 5 a 7 nodos) al explorar ramas un nivel más profundo antes de hallar la meta.
+En esta corrida en particular, **DFS** tuvo algo de suerte y encontró la misma ruta óptima en saltos que BFS (5 carreteras, 610 km), expandiendo **11 nodos**. 
 
-Cabe destacar que **DLS con `limit=5`** registró el menor consumo de cómputo de toda la comparativa (**5 nodos expandidos** y **10 generados**): al combinar el orden alfabético de vecinos con un tope exacto en la profundidad de la meta, evitó tanto la exploración por capas de BFS/UCS como las re-expansiones de IDS y las desviaciones por debajo del nivel 5 de DFS. No obstante, en la práctica este rendimiento depende de conocer de antemano la profundidad exacta de la solución; si se subestima el límite se obtiene un `cutoff` sin respuesta, y si se sobrestima en grafos grandes se pierde la eficiencia al explorar ramas innecesarias.
+Aun así, DFS no tiene ninguna garantía de optimalidad. Si el orden alfabético de los vecinos o la topología del grafo lo hubieran llevado primero por una rama más larga (por ejemplo, bajando hacia Timisoara, Lugoj, Mehadia y Craiova antes de subir a Pitesti), habría terminado devolviendo un camino mucho más largo y costoso sin darse cuenta de que había un atajo más arriba.
+
+### DLS: el efecto del límite y su ventaja engañosa
+
+Al probar DLS con distintos límites se ve exactamente el punto de quiebre respecto a la profundidad mínima (5):
+
+* **Límites bajos (`limit=3` y `limit=4`):** Ambos terminaron en estado `cutoff`. Con límite 3 apenas expandió 6 nodos y con límite 4 expandió 13 (generando 35), pero en ninguno de los dos casos alcanzó la meta porque la ruta más corta posible requiere al menos 5 transiciones.
+* **Límite suficiente (`limit=5` y `limit=6`):** En cuanto el límite igualó la profundidad de la solución (`limit=5`), DLS pasó a `success` y encontró la ruta de 5 carreteras (610 km). Al subir a `limit=6` siguió encontrando el mismo camino, pero expandió un par de nodos extra (7 en lugar de 5) antes de dar con la meta.
+
+Sorprendentemente, **DLS con `limit=5` fue el que menos recursos computacionales consumió de toda la prueba**, expandiendo únicamente **5 nodos** y generando **10** (incluso menos que los 9 expandidos de BFS). Esto se debe a que el orden alfabético de los vecinos (`Arad`, luego `Sibiu`, luego `Fagaras`, etc.) lo guió casi en línea recta hacia la meta sin dejarlo profundizar más allá del nivel 5. Claro que en la práctica esto es poco realista: para aprovechar esa eficiencia habría que "adivinar" de antemano cuál es la profundidad exacta de la solución, algo que normalmente no se conoce antes de buscar.
 
 ## 4. Evidencias de ejecución
 
