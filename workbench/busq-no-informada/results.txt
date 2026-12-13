@@ -1,0 +1,79 @@
+==== 02_breadth_first_search.py ====
+Problem:   Zerind → Urziceni
+Status:    success
+Path:      Zerind → Arad → Sibiu → Fagaras → Bucharest → Urziceni
+Depth:     5 roads
+Cost:      610 km
+Expanded:  9 nodes
+Generated: 25 nodes
+Frontier:  max size 4
+
+==== 03_uniform_cost_search.py ====
+Problem:   Zerind → Urziceni
+Status:    success
+Path:      Zerind → Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest → Urziceni
+Depth:     6 roads
+Cost:      578 km
+Expanded:  13 nodes
+Generated: 35 nodes
+Frontier:  max size 4
+
+==== 04_depth_first_search.py ====
+Problem:   Zerind → Urziceni
+Status:    success
+Path:      Zerind → Arad → Sibiu → Fagaras → Bucharest → Urziceni
+Depth:     5 roads
+Cost:      610 km
+Expanded:  11 nodes
+Generated: 29 nodes
+Frontier:  max size 6
+
+==== 06_iterative_deepening_search.py ====
+Problem:   Zerind → Urziceni
+Status:    success
+Detail:    last_limit=5
+Path:      Zerind → Arad → Sibiu → Fagaras → Bucharest → Urziceni
+Depth:     5 roads
+Cost:      610 km
+Expanded:  28 nodes
+Generated: 75 nodes
+Frontier:  max size 9
+
+==== 05_depth_limited_search.py limit: 3 ====
+Problem:   Zerind → Urziceni
+Status:    cutoff
+Detail:    limit=3
+Expanded:  6 nodes
+Generated: 18 nodes
+Frontier:  max size 7
+
+==== 05_depth_limited_search.py limit: 4 ====
+Problem:   Zerind → Urziceni
+Status:    cutoff
+Detail:    limit=4
+Expanded:  13 nodes
+Generated: 35 nodes
+Frontier:  max size 7
+
+==== 05_depth_limited_search.py limit: 5 ====
+Problem:   Zerind → Urziceni
+Status:    success
+Detail:    limit=5
+Path:      Zerind → Arad → Sibiu → Fagaras → Bucharest → Urziceni
+Depth:     5 roads
+Cost:      610 km
+Expanded:  5 nodes
+Generated: 10 nodes
+Frontier:  max size 9
+
+==== 05_depth_limited_search.py limit: 6 ====
+Problem:   Zerind → Urziceni
+Status:    success
+Detail:    limit=6
+Path:      Zerind → Arad → Sibiu → Fagaras → Bucharest → Urziceni
+Depth:     5 roads
+Cost:      610 km
+Expanded:  7 nodes
+Generated: 14 nodes
+Frontier:  max size 9
+

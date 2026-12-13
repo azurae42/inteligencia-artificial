@@ -13,14 +13,16 @@ PY_SCRIPTS=(
 FROM_CITY="Zerind"
 TO_CITY="Urziceni"
 
-for PY in ${PY_SCRIPTS[@]}; do
+# run normal scripts
+for PY in "${PY_SCRIPTS[@]}"; do
     echo "==== ${PY#./} ===="
     python3 "$PY" --from-city "$FROM_CITY" --to "$TO_CITY" | tail -n +2
     echo ""
 done
 
-for LIM in {1..4}; do
-    echo "==== depth limited search, limit: $LIM ===="
-    python3 "./05_depth_limited_search.py" --limit $LIM | tail -n +2
+# run DLS through a range of test limits
+for LIM in {3..6}; do
+    echo "==== 05_depth_limited_search.py limit: $LIM ===="
+    python3 "./05_depth_limited_search.py" --from-city "$FROM_CITY" --to "$TO_CITY" --limit "$LIM" | tail -n +2
     echo ""
 done
