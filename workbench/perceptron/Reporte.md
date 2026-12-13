@@ -1,0 +1,53 @@
+# Tarea 6: Perceptrón multicapa — Comparativa de profundidad en Iris
+
+## 1. Configuración experimental
+
+- **Dataset:** Iris (150 muestras, 4 atributos de entrada y 3 clases codificadas en *one-hot*).
+- **Hiperparámetros fijos:** Error cuadrático medio (`MSE`), optimizador `SGD` con $\eta = 0.03$ y `500` épocas.
+- **Topologías y activaciones evaluadas:**
+  - **NumPy (a mano):**
+    - **Original ($4 \times 3 \times 3$):** `sigmoid` en capa oculta y salida (27 parámetros entrenables).
+    - **Extendida ($4 \times 3 \times 3 \times 3 \times 3$):** `sigmoid` en las 3 capas ocultas y en la salida (51 parámetros entrenables).
+  - **Keras (Sequential):**
+    - **Original ($4 \times 3 \times 3$):** `sigmoid` en capa oculta y salida (27 parámetros entrenables).
+    - **Extendida ($4 \times 3 \times 3 \times 3 \times 3$):** `sigmoid` en las 3 capas ocultas y `softmax` en la capa de salida (`layer4`), siguiendo la indicación vista en clase (51 parámetros entrenables).
+- **Entorno:** Google Colab (las evidencias del entorno y los `model.summary()` de Keras se adjuntan en las capturas de la entrega).
+
+## 2. Tabla comparativa de resultados
+
+| Implementación | Topología | Activación (ocultas / salida) | Error / Loss inicial | Error / Loss final (época 500) | Comportamiento observado |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **NumPy (a mano)** | $4 \times 3 \times 3$ | `sigmoid` / `sigmoid` | ~0.78 | **~0.07** (< 0.1) | Descenso rápido en las primeras ~40 épocas y convergencia suave y consistente. |
+| **NumPy (a mano)** | $4 \times 3 \times 3 \times 3 \times 3$ | `sigmoid` / `sigmoid` | ~0.79 | **~0.23** *(o ~0.67)* | Muy inestable entre ejecuciones: suele estancarse en una meseta en `~0.67` antes de lograr caer. |
+| **Keras (Sequential)** | $4 \times 3 \times 3$ | `sigmoid` / `sigmoid` | ~0.24 | **~0.16** | Caída inicial corta hasta época ~30 y luego descenso casi lineal y estable. |
+| **Keras (Sequential)** | $4 \times 3 \times 3 \times 3 \times 3$ | `sigmoid` / `softmax` | ~0.229 | **~0.222** | Caída mínima al inicio y comportamiento asintótico estancado en `~0.222`. |
+
+*(agregar graficas aqui).*
+
+## 3. Observaciones
+
+### Efecto de añadir dos capas ocultas: red original vs. red profunda
+
+En ambas implementaciones, **la red original ($4 \times 3 \times 3$) superó de forma contundente y consistente a la red extendida ($4 \times 3 \times 3 \times 3 \times 3$)** dentro del límite de 500 épocas:
+
+- **Notebook 01 (Implementación manual con NumPy):** La red original bajó sin problemas por debajo de `0.1` (`~0.07` en la época 500) en prácticamente cualquier corrida. En cambio, al agregar dos capas extra el comportamiento se volvió muy errático: en la mejor corrida capturada ([`01_addedLayers_plot.png`](<01_addedLayers_plot.png>)) se distinguen cuatro fases: una caída inicial brusca, una larga meseta plana alrededor de `0.67` hasta la época ~280, una caída repentina hacia `~0.36` y un pequeño rebote antes de cerrar apenas arriba de `0.22`. Sin embargo, en la mayoría de las ejecuciones ni siquiera alcanzaba a salir de la meseta, terminando las 500 épocas con un error estancado en `~0.67`.
+- **Notebook 02 (Keras):** Los resultados fueron mucho más estables entre corridas, pero mantuvieron exactamente la misma tendencia. La red original arrancó cerca de `0.24`, bajó rápido hacia `0.215` alrededor de la época 40 y luego descendió de forma casi recta hasta `~0.159`. La versión profunda (con `softmax` en la salida) cayó ligeramente en las primeras 80 épocas y se quedó completamente plana de forma asintótica en `~0.222`, sin lograr bajar de ese umbral salvo en raras ocasiones con pesos iniciales muy favorables.
+
+### ¿Por qué las curvas de NumPy y Keras difieren con la misma topología?
+
+Aunque ambas notebooks comparten la misma estructura base, `MSE` y $\eta = 0.03$, sus curvas no son idénticas por cinco diferencias clave de implementación:
+
+1. **Escala del error (`MSE`):** En NumPy, `calculate_error()` suma el error cuadrático de las 3 neuronas de salida sin dividir entre 3 (`err = np.power(err, 2).sum()`), mientras que `MeanSquaredError()` en Keras promedia sobre las 3 salidas. Por eso los valores de Keras son aproximadamente un tercio de los de NumPy (nótese que la meseta de `0.667` en NumPy equivale exactamente a `0.222` en Keras).
+2. **Inicialización de pesos:** `generate_weights()` en NumPy inicializa pesos aleatorios uniformes en `[-0.5, 0.5]` (`np.random.rand() - 0.5`), generando mayor varianza entre corridas (lo que explica por qué la red profunda a veces logra romper la meseta en NumPy), mientras que Keras usa inicialización *Glorot/Xavier* con varianza más acotada.
+3. **Orden de los datos:** `model.fit()` en Keras baraja las muestras en cada época (`shuffle=True`), suavizando la trayectoria, mientras que el ciclo manual recorre el arreglo `X` en orden fijo.
+4. **Activación de salida en la red profunda:** En la red extendida de Keras se usó `softmax` en `layer4` (normalizando las 3 salidas para que sumen 1), mientras que la red extendida en NumPy mantuvo `sigmoid` independiente en cada neurona de salida.
+
+### ¿Tiene sentido que una red más profunda no aprenda mejor en Iris?
+
+Sí, tiene todo el sentido por dos razones que se reflejan directamente en las gráficas:
+
+- **Sobredimensionamiento para un problema sencillo:** El problema a resolver es re. Una sola capa oculta de 3 neuronas (27 parámetros) ya basta para trazar las fronteras de decisión. Al pasar a 3 capas ocultas (51 parámetros) hay casi el doble de pesos que coordinar en apenas 500 épocas, introduciendo más grados de libertad que tardan mucho más en estabilizarse.
+
+## 4. Evidencias y adjuntos
+
+*(evidencias aqui)*
