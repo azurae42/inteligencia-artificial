@@ -79,7 +79,7 @@ for node in G.nodes():
         node_colors.append("#90CAF9")  # Light blue for intermediate nodes
 
 nx.draw_networkx_nodes(
-    G, pos, node_color=node_colors, node_size=1400, edgecolors="#263238", linewidths=1.5, ax=ax
+    G, pos, node_color=node_colors, node_size=1400, edgecolors="#2632381A", linewidths=1.5, ax=ax
 )
 
 # Draw edges color-coded by route
@@ -107,7 +107,7 @@ nx.draw_networkx_edges(
 )
 
 # Node labels (offset slightly above nodes so they don't overlap edges)
-label_pos = {k: (v[0], v[1] + 0.25) for k, v in pos.items()}
+label_pos = {k: (v[0], v[1]) for k, v in pos.items()}
 nx.draw_networkx_labels(G, label_pos, font_size=10, font_weight="bold", ax=ax)
 
 # Edge weight labels (km)
