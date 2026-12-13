@@ -13,7 +13,25 @@
     - **Extendida ($4 \times 3 \times 3 \times 3 \times 3$):** `sigmoid` en las 3 capas ocultas y `softmax` en la capa de salida (`layer4`), siguiendo la indicación vista en clase (51 parámetros entrenables).
 - **Entorno:** Google Colab (las evidencias del entorno y los `model.summary()` de Keras se adjuntan en las capturas de la entrega).
 
-## 2. Tabla comparativa de resultados
+## 2. Gráficas de error
+
+### NumPy, $4 \times 3 \times 3$
+
+![NumPy, $4 \times 3 \times 3$](<01_original_plot.png>)
+
+### NumPy, $4 \times 3 \times 3 \times 3 \times 3$
+
+![NumPy, $4 \times 3 \times 3 \times 3 \times 3$](<01_addedLayers_plot.png>)
+
+### Keras, $4 \times 3 \times 3$
+
+![Keras, $4 \times 3 \times 3$](<02_original_plot.png>)
+
+### Keras, $4 \times 3 \times 3 \times 3 \times 3$
+
+![Keras, $4 \times 3 \times 3 \times 3 \times 3$](<02_addedLayers_plot.png>)
+
+## 3. Tabla comparativa de resultados
 
 | Implementación | Topología | Activación (ocultas / salida) | Error / Loss inicial | Error / Loss final (época 500) | Comportamiento observado |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -22,16 +40,27 @@
 | **Keras (Sequential)** | $4 \times 3 \times 3$ | `sigmoid` / `sigmoid` | ~0.24 | **~0.16** | Caída inicial corta hasta época ~30 y luego descenso casi lineal y estable. |
 | **Keras (Sequential)** | $4 \times 3 \times 3 \times 3 \times 3$ | `sigmoid` / `softmax` | ~0.229 | **~0.222** | Caída mínima al inicio y comportamiento asintótico estancado en `~0.222`. |
 
-*(agregar graficas aqui).*
 
-## 3. Observaciones
+## 4. Observaciones
 
 ### Efecto de añadir dos capas ocultas: red original vs. red profunda
 
 En ambas implementaciones, **la red original ($4 \times 3 \times 3$) superó de forma contundente y consistente a la red extendida ($4 \times 3 \times 3 \times 3 \times 3$)** dentro del límite de 500 épocas:
 
-- **Notebook 01 (Implementación manual con NumPy):** La red original bajó sin problemas por debajo de `0.1` (`~0.07` en la época 500) en prácticamente cualquier corrida. En cambio, al agregar dos capas extra el comportamiento se volvió muy errático: en la mejor corrida capturada ([`01_addedLayers_plot.png`](<01_addedLayers_plot.png>)) se distinguen cuatro fases: una caída inicial brusca, una larga meseta plana alrededor de `0.67` hasta la época ~280, una caída repentina hacia `~0.36` y un pequeño rebote antes de cerrar apenas arriba de `0.22`. Sin embargo, en la mayoría de las ejecuciones ni siquiera alcanzaba a salir de la meseta, terminando las 500 épocas con un error estancado en `~0.67`.
-- **Notebook 02 (Keras):** Los resultados fueron mucho más estables entre corridas, pero mantuvieron exactamente la misma tendencia. La red original arrancó cerca de `0.24`, bajó rápido hacia `0.215` alrededor de la época 40 y luego descendió de forma casi recta hasta `~0.159`. La versión profunda (con `softmax` en la salida) cayó ligeramente en las primeras 80 épocas y se quedó completamente plana de forma asintótica en `~0.222`, sin lograr bajar de ese umbral salvo en raras ocasiones con pesos iniciales muy favorables.
+#### Notebook 01. Implementación manual con NumPy
+
+La red original bajó sin problemas por debajo de `0.1` (`~0.07` en la época 500) en prácticamente cualquier corrida. En cambio, al agregar dos capas extra el comportamiento se volvió muy errático: en la mejor corrida capturada ([`01_addedLayers_plot.png`](<01_addedLayers_plot.png>)) se distinguen cuatro fases:
+
+1. Una caída inicial brusca,
+2. Una larga meseta plana alrededor de `0.67` hasta la época ~280,
+3. Una caída repentina hacia `~0.36`,
+4. Y finalmente, un pequeño rebote antes de cerrar apenas arriba de `0.22`.
+
+Sin embargo, en algunas ejecuciones ni siquiera alcanzaba a salir de la meseta, terminando las 500 épocas con un error estancado en `~0.67`.
+
+#### Notebook 02. Keras
+
+Los resultados fueron mucho más estables entre corridas, pero mantuvieron exactamente la misma tendencia. La red original arrancó cerca de `0.24`, bajó rápido hacia `0.215` alrededor de la época 40 y luego descendió de forma casi recta hasta `~0.159`. La versión profunda (con `softmax` en la salida) cayó ligeramente en las primeras 80 épocas y se quedó completamente plana de forma asintótica en `~0.222`, sin lograr bajar de ese umbral salvo en raras ocasiones con pesos iniciales muy favorables.
 
 ### ¿Por qué las curvas de NumPy y Keras difieren con la misma topología?
 
@@ -44,10 +73,12 @@ Aunque ambas notebooks comparten la misma estructura base, `MSE` y $\eta = 0.03$
 
 ### ¿Tiene sentido que una red más profunda no aprenda mejor en Iris?
 
-Sí, tiene todo el sentido por dos razones que se reflejan directamente en las gráficas:
+Sí, y la razón es simple. La topografía $4 \times 3 \times 3 \times 3 \times 3$ queda grande para un problema tan sencillo.
 
-- **Sobredimensionamiento para un problema sencillo:** El problema a resolver es re. Una sola capa oculta de 3 neuronas (27 parámetros) ya basta para trazar las fronteras de decisión. Al pasar a 3 capas ocultas (51 parámetros) hay casi el doble de pesos que coordinar en apenas 500 épocas, introduciendo más grados de libertad que tardan mucho más en estabilizarse.
+En terminos simples, los modelos extendidos tienen más *perillas que calibrar*, así que el modelo más pequeño tiene algo de ventaja mientras el periodo de entrenamiento sea corto.
 
-## 4. Evidencias y adjuntos
+Una sola capa oculta de 3 neuronas (27 parámetros), al pasar a 3 capas ocultas (51 parámetros) hay casi el doble de pesos que coordinar en apenas 500 épocas, introduciendo más grados de libertad que tardan mucho más en estabilizarse. 
+
+## 5. Evidencias y adjuntos
 
 *(evidencias aqui)*
