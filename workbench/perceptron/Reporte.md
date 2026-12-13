@@ -11,7 +11,7 @@
   - **Keras (Sequential):**
     - **Original ($4 \times 3 \times 3$):** `sigmoid` en capa oculta y salida (27 parámetros entrenables).
     - **Extendida ($4 \times 3 \times 3 \times 3 \times 3$):** `sigmoid` en las 3 capas ocultas y `softmax` en la capa de salida (`layer4`), siguiendo la indicación vista en clase (51 parámetros entrenables).
-- **Entorno:** Google Colab (las evidencias del entorno y los `model.summary()` de Keras se adjuntan en las capturas de la entrega).
+- **Entorno:** Google Colab (las evidencias del entorno se encuentran en el apartado de [evidencias y adjuntos](#5-evidencias-y-adjuntos).
 
 ## 2. Gráficas de error
 
@@ -27,9 +27,53 @@
 
 ![Keras, $4 \times 3 \times 3$](<02_original_plot.png>)
 
+#### `model.summary()`
+
+```
+Model: "sequential"
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ layer1 (Dense)                  │ (None, 3)              │            15 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ layer2 (Dense)                  │ (None, 3)              │            12 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+
+ Total params: 27 (108.00 B)
+
+ Trainable params: 27 (108.00 B)
+
+ Non-trainable params: 0 (0.00 B)
+```
+
 ### Keras, $4 \times 3 \times 3 \times 3 \times 3$
 
 ![Keras, $4 \times 3 \times 3 \times 3 \times 3$](<02_addedLayers_plot.png>)
+
+#### `model.summary()`
+
+```
+Model: "sequential"
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ layer1 (Dense)                  │ (None, 3)              │            15 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ layer2 (Dense)                  │ (None, 3)              │            12 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ layer3 (Dense)                  │ (None, 3)              │            12 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ layer4 (Dense)                  │ (None, 3)              │            12 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+
+ Total params: 51 (204.00 B)
+
+ Trainable params: 51 (204.00 B)
+
+ Non-trainable params: 0 (0.00 B)
+```
 
 ## 3. Tabla comparativa de resultados
 
@@ -81,4 +125,20 @@ Una sola capa oculta de 3 neuronas (27 parámetros), al pasar a 3 capas ocultas 
 
 ## 5. Evidencias y adjuntos
 
-*(evidencias aqui)*
+Se adjuntan los siguientes archivos:  
+
+- [Notebook 01. NumPy Original ($4 \times 3 \times 3$)](<01_original_notebook.ipynb>)
+  - [Gráfico de errores](<01_original_plot.png>)
+
+- [Notebook 01. NumPy Extendida ($4 \times 3 \times 3 \times 3 \times 3$)](<01_addedLayers_notebook.ipynb>)
+  - [Gráfico de errores](<01_addedLayers_plot.png>)
+
+- [Notebook 02. Keras Original ($4 \times 3 \times 3$)](<02_original_notebook.ipynb>)
+  - [Gráfico de errores](<02_original_plot.png>)
+
+- [Notebook 02. Keras Extendida ($4 \times 3 \times 3 \times 3 \times 3$)](<02_addedLayers_notebook.ipynb>)
+  - [Gráfico de errores](<02_addedLayers_plot.png>)
+
+- Dos capturas del entorno en Colab: [Notebook 1 Original](<screenshot1.png>) y [Notebook 2 Extendida](<screenshot2.png>)
+
+- [Requisitos](<requirements.txt>) de Python para experimentar con las notebooks localmente. (Se asume que ya tiene instalado `Jupyter` y/o `IPython`).
