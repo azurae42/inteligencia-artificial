@@ -1,0 +1,113 @@
+
+━━ Knowledge base ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Facts
+    Estudiante(Ana)
+    Estudiante(Luis)
+    Profesor(Marta)
+    TieneCredencial(Ana)
+    TieneCredencial(Marta)
+    HorarioNocturno(Hoy)
+    TieneCredencial(Luis)  (what-if)
+  Rules (order matters)
+    R_miembro_est  Estudiante(x) ∧ TieneCredencial(x)  ⇒  Miembro(x)
+    R_miembro_prof Profesor(x)  ⇒  Miembro(x)
+    R_acceso       Miembro(x) ∧ HorarioNocturno(Hoy)  ⇒  AccesoNoche(x)
+    R_beca         Estudiante(x) ∧ TieneCredencial(x)  ⇒  Becario(x)
+
+━━ Query: AccesoNoche(Ana) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Forward chaining
+    round 1
+      R_miembro_est  {x=Ana}  ⇒  Miembro(Ana)
+      R_miembro_est  {x=Luis}  ⇒  Miembro(Luis)
+      R_miembro_prof {x=Marta}  ⇒  Miembro(Marta)
+      R_beca         {x=Ana}  ⇒  Becario(Ana)
+      R_beca         {x=Luis}  ⇒  Becario(Luis)
+    round 2
+      R_acceso       {x=Ana}  ⇒  AccesoNoche(Ana)
+      R_acceso       {x=Luis}  ⇒  AccesoNoche(Luis)
+      R_acceso       {x=Marta}  ⇒  AccesoNoche(Marta)
+    round 3: nothing new → fixpoint
+    new atoms, in order: Miembro(Ana), Miembro(Luis), Miembro(Marta), Becario(Ana), Becario(Luis), AccesoNoche(Ana), AccesoNoche(Luis), AccesoNoche(Marta)
+    ✓ PROVED  AccesoNoche(Ana)
+
+  Backward chaining
+    ? AccesoNoche(Ana)
+      → R_acceso: AccesoNoche(Ana) ← Miembro(Ana) ∧ HorarioNocturno(Hoy)
+        ? Miembro(Ana)
+          → R_miembro_est: Miembro(Ana) ← Estudiante(Ana) ∧ TieneCredencial(Ana)
+            ? Estudiante(Ana)
+              ✓ fact Estudiante(Ana)
+            ? TieneCredencial(Ana)
+              ✓ fact TieneCredencial(Ana)
+        ? HorarioNocturno(Hoy)
+          ✓ fact HorarioNocturno(Hoy)
+    ✓ PROVED
+
+━━ Query: AccesoNoche(Luis) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Forward chaining
+    round 1
+      R_miembro_est  {x=Ana}  ⇒  Miembro(Ana)
+      R_miembro_est  {x=Luis}  ⇒  Miembro(Luis)
+      R_miembro_prof {x=Marta}  ⇒  Miembro(Marta)
+      R_beca         {x=Ana}  ⇒  Becario(Ana)
+      R_beca         {x=Luis}  ⇒  Becario(Luis)
+    round 2
+      R_acceso       {x=Ana}  ⇒  AccesoNoche(Ana)
+      R_acceso       {x=Luis}  ⇒  AccesoNoche(Luis)
+      R_acceso       {x=Marta}  ⇒  AccesoNoche(Marta)
+    round 3: nothing new → fixpoint
+    new atoms, in order: Miembro(Ana), Miembro(Luis), Miembro(Marta), Becario(Ana), Becario(Luis), AccesoNoche(Ana), AccesoNoche(Luis), AccesoNoche(Marta)
+    ✓ PROVED  AccesoNoche(Luis)
+
+  Backward chaining
+    ? AccesoNoche(Luis)
+      → R_acceso: AccesoNoche(Luis) ← Miembro(Luis) ∧ HorarioNocturno(Hoy)
+        ? Miembro(Luis)
+          → R_miembro_est: Miembro(Luis) ← Estudiante(Luis) ∧ TieneCredencial(Luis)
+            ? Estudiante(Luis)
+              ✓ fact Estudiante(Luis)
+            ? TieneCredencial(Luis)
+              ✓ fact TieneCredencial(Luis)
+        ? HorarioNocturno(Hoy)
+          ✓ fact HorarioNocturno(Hoy)
+    ✓ PROVED
+
+━━ Query: AccesoNoche(Marta) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Forward chaining
+    round 1
+      R_miembro_est  {x=Ana}  ⇒  Miembro(Ana)
+      R_miembro_est  {x=Luis}  ⇒  Miembro(Luis)
+      R_miembro_prof {x=Marta}  ⇒  Miembro(Marta)
+      R_beca         {x=Ana}  ⇒  Becario(Ana)
+      R_beca         {x=Luis}  ⇒  Becario(Luis)
+    round 2
+      R_acceso       {x=Ana}  ⇒  AccesoNoche(Ana)
+      R_acceso       {x=Luis}  ⇒  AccesoNoche(Luis)
+      R_acceso       {x=Marta}  ⇒  AccesoNoche(Marta)
+    round 3: nothing new → fixpoint
+    new atoms, in order: Miembro(Ana), Miembro(Luis), Miembro(Marta), Becario(Ana), Becario(Luis), AccesoNoche(Ana), AccesoNoche(Luis), AccesoNoche(Marta)
+    ✓ PROVED  AccesoNoche(Marta)
+
+  Backward chaining
+    ? AccesoNoche(Marta)
+      → R_acceso: AccesoNoche(Marta) ← Miembro(Marta) ∧ HorarioNocturno(Hoy)
+        ? Miembro(Marta)
+          → R_miembro_est: Miembro(Marta) ← Estudiante(Marta) ∧ TieneCredencial(Marta)
+            ? Estudiante(Marta)
+              ✗ Estudiante(Marta) fails
+          → R_miembro_prof: Miembro(Marta) ← Profesor(Marta)
+            ? Profesor(Marta)
+              ✓ fact Profesor(Marta)
+        ? HorarioNocturno(Hoy)
+          ✓ fact HorarioNocturno(Hoy)
+    ✓ PROVED
+
+━━ Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  query                  forward    backward
+  AccesoNoche(Ana)       yes        yes
+  AccesoNoche(Luis)      yes        yes
+  AccesoNoche(Marta)     yes        yes
+
