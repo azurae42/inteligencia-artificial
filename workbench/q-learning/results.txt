@@ -1,0 +1,27 @@
+
+Q-learning · Cliff Walking 4x12
+α=0.5  γ=1.0  ε=0.1  episodes=500  max_steps=200  seed=42
+tie-break order: N > E > S > W
+
+Greedy policy  (green = path followed from S)
+
+       0  1  2  3  4  5  6  7  8  9 10 11
+   0   ↓  ↑  ←  →  →  ↑  →  ↓  ↓  ↓  →  ↓
+   1   →  →  ↓  ↓  →  ↓  →  →  →  ↓  ↓  ↓
+   2   →  →  →  →  →  →  →  →  →  →  →  ↓
+   3   S  ▓  ▓  ▓  ▓  ▓  ▓  ▓  ▓  ▓  ▓  G
+
+Greedy evaluation (ε = 0)
+  actions : N E E E E E E E E E E E S
+  steps   : 13
+  return  : -13
+  optimal : yes ✓
+
+Training rewards  (ε-greedy on)
+  first 10 episodes avg :   -300.5
+  last 100 episodes avg :    -46.1
+  final moving avg (10) :    -59.0
+  best / worst episode  : -13 / -992
+
+plot saved to rewards.png
+
