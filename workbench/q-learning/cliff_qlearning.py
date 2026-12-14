@@ -5,6 +5,7 @@ Usage:
     python cliff_qlearning.py              # train, print results, save plot
     python cliff_qlearning.py --seed 7     # pick another seed
     python cliff_qlearning.py --show       # also open the plot window
+    python cliff_qlearning.py -o out.txt   # save the report as plain text (no colors)
 
 Environment rules (as in the book):
   * 4x12 grid, row 0 on top. S=(3,0), G=(3,11), cliff=(3,1)..(3,10).
@@ -13,7 +14,9 @@ Environment rules (as in the book):
   * Entering G ends the episode (reward -1). Walking into a wall = stay put.
 """
 import argparse
+import contextlib
 import random
+import sys
 
 # ----------------------------------------------------------------- config --
 ROWS, COLS = 4, 12
@@ -31,6 +34,12 @@ EPISODES, MAX_STEPS = 500, 200
 # ANSI colors (kept minimal)
 BOLD, DIM, RESET = "\033[1m", "\033[2m", "\033[0m"
 RED, GREEN, CYAN, YELLOW = "\033[31m", "\033[32m", "\033[36m", "\033[33m"
+
+
+def disable_colors():
+    """Blank out the ANSI codes so saved/redirected output is plain text."""
+    global BOLD, DIM, RESET, RED, GREEN, CYAN, YELLOW
+    BOLD = DIM = RESET = RED = GREEN = CYAN = YELLOW = ""
 
 
 # ------------------------------------------------------------ environment --
@@ -189,13 +198,8 @@ def plot_rewards(rewards, path, show):
         plt.show()
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Q-learning on Cliff Walking")
-    ap.add_argument("--seed", type=int, default=42, help="RNG seed (default 42)")
-    ap.add_argument("--plot", default="rewards.png", help="output plot file")
-    ap.add_argument("--show", action="store_true", help="open the plot window")
-    args = ap.parse_args()
-
+def run(args):
+    """Train, evaluate and print the whole report to stdout."""
     print(f"\n{BOLD}{CYAN}Q-learning · Cliff Walking 4x12{RESET}")
     print(f"{DIM}α={ALPHA}  γ={GAMMA}  ε={EPSILON}  episodes={EPISODES}  "
           f"max_steps={MAX_STEPS}  seed={args.seed}{RESET}")
@@ -228,6 +232,29 @@ def main():
 
     plot_rewards(rewards, args.plot, args.show)
     print(f"{DIM}plot saved to {args.plot}{RESET}\n")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Q-learning on Cliff Walking")
+    ap.add_argument("--seed", type=int, default=42, help="RNG seed (default 42)")
+    ap.add_argument("--plot", default="rewards.png", help="output plot file")
+    ap.add_argument("--show", action="store_true", help="open the plot window")
+    ap.add_argument("-o", "--output", metavar="FILE",
+                    help="save the report to FILE as plain UTF-8 text (no colors)")
+    args = ap.parse_args()
+
+    if args.output:
+        disable_colors()
+        with open(args.output, "w", encoding="utf-8") as f, contextlib.redirect_stdout(f):
+            run(args)
+        print(f"Report saved to {args.output}")
+        return
+
+    if not sys.stdout.isatty():  # e.g. `python script.py > file.txt`
+        disable_colors()
+    if hasattr(sys.stdout, "reconfigure"):  # avoid cp1252 garbling on Windows
+        sys.stdout.reconfigure(encoding="utf-8")
+    run(args)
 
 
 if __name__ == "__main__":
