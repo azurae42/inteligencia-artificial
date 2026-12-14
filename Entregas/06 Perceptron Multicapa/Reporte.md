@@ -125,16 +125,11 @@ Se adjuntan los siguientes archivos:
 
 - [Notebook 01. NumPy Original ($4 \times 3 \times 3$)](<01_original_notebook.ipynb>)
   - [Gráfico de errores](<01_original_plot.png>)
-
 - [Notebook 01. NumPy Extendida ($4 \times 3 \times 3 \times 3 \times 3$)](<01_addedLayers_notebook.ipynb>)
   - [Gráfico de errores](<01_addedLayers_plot.png>)
-
 - [Notebook 02. Keras Original ($4 \times 3 \times 3$)](<02_original_notebook.ipynb>)
   - [Gráfico de errores](<02_original_plot.png>)
-
 - [Notebook 02. Keras Extendida ($4 \times 3 \times 3 \times 3 \times 3$)](<02_addedLayers_notebook.ipynb>)
   - [Gráfico de errores](<02_addedLayers_plot.png>)
-
 - Dos capturas del entorno en Colab: [Notebook 1 Original](<screenshot1.png>) y [Notebook 2 Extendida](<screenshot2.png>)
-
 - [Requisitos](<requirements.txt>) de Python para experimentar con las notebooks localmente. (Se asume que ya tiene instalado `Jupyter` y/o `IPython`).
