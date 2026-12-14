@@ -5,6 +5,7 @@ Usage:
     python chaining.py                    # library KB, colored output
     python chaining.py -o results.txt     # save the report as plain text
     python chaining.py --kb other.yaml    # any KB in the same YAML format
+    python chaining.py --what-if "TieneCredencial(Luis)"   # temporarily add a fact
 
 Needs PyYAML:  pip install pyyaml
 
@@ -21,10 +22,6 @@ from collections import namedtuple
 import yaml
 
 Rule = namedtuple("Rule", "id body head")
-
-# What-if experiment from the report: add this fact and ask the query again.
-WHAT_IF_FACT = "TieneCredencial(Luis)"
-WHAT_IF_QUERY = "AccesoNoche(Luis)"
 
 BOLD, DIM, RED, GREEN, CYAN, RESET = "\033[1m", "\033[2m", "\033[31m", "\033[32m", "\033[36m", "\033[0m"
 
@@ -223,11 +220,12 @@ def verdict(proved):
     return f"{GREEN}{BOLD}✓ PROVED{RESET}" if proved else f"{RED}{BOLD}✗ NOT PROVED{RESET}"
 
 
-def show_kb(facts, rules):
+def show_kb(facts, rules, n_extra=0):
     header("Knowledge base")
     print(f"  {BOLD}Facts{RESET}")
-    for f in facts:
-        print(f"    {fmt(f)}")
+    for i, f in enumerate(facts):
+        tag = f"  {DIM}(what-if){RESET}" if i >= len(facts) - n_extra else ""
+        print(f"    {fmt(f)}{tag}")
     print(f"  {BOLD}Rules{RESET} {DIM}(order matters){RESET}")
     for r in rules:
         print(f"    {r.id:<14} {' ∧ '.join(fmt(p) for p in r.body)}  ⇒  {fmt(r.head)}")
@@ -260,9 +258,11 @@ def show_backward(query, facts, rules):
     return proved
 
 
-def run(kb_path):
+def run(kb_path, what_if=()):
+    """Print the full report. `what_if` facts are appended to the KB for this run only."""
     facts, rules, queries = load_kb(kb_path)
-    show_kb(facts, rules)
+    facts += [parse_atom(a) for a in what_if]  # added last, the YAML file is untouched
+    show_kb(facts, rules, len(what_if))
 
     summary = []
     for q in queries:
@@ -277,17 +277,6 @@ def run(kb_path):
         mark = lambda ok: f"{GREEN}yes{RESET}" if ok else f"{RED}no{RESET}"
         pad = lambda ok: " " * (11 - (3 if ok else 2))
         print(f"  {fmt(q):<22} {mark(fc)}{pad(fc)}{mark(bc)}")
-
-    # What-if experiment (report question 3).
-    wq = parse_atom(WHAT_IF_QUERY)
-    if wq in queries:
-        header(f"What if we add {WHAT_IF_FACT}?")
-        extra = facts + [parse_atom(WHAT_IF_FACT)]
-        known, rounds = forward_chain(extra, rules)
-        new = [a for fired in rounds for _, _, a in fired]
-        print(f"  forward: new atoms, in order: {', '.join(fmt(a) for a in new)}")
-        print(f"  forward : {fmt(wq)} {verdict(answer_from_facts(wq, known) is not None)}")
-        print(f"  backward: {fmt(wq)} {verdict(backward_chain(wq, extra, rules)[0])}")
     print()
 
 
@@ -295,6 +284,8 @@ def main():
     ap = argparse.ArgumentParser(description="Forward/backward chaining on definite clauses")
     ap.add_argument("--kb", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "library.yaml"),
                     help="knowledge base YAML (default: library.yaml next to this script)")
+    ap.add_argument("--what-if", metavar="FACT", action="append", default=[],
+                    help='temporarily add a fact for this run, e.g. "TieneCredencial(Luis)" (repeatable)')
     ap.add_argument("-o", "--output", metavar="FILE",
                     help="save the report to FILE as plain UTF-8 text (no colors)")
     args = ap.parse_args()
@@ -302,7 +293,7 @@ def main():
     if args.output:
         disable_colors()
         with open(args.output, "w", encoding="utf-8") as f, contextlib.redirect_stdout(f):
-            run(args.kb)
+            run(args.kb, args.what_if)
         print(f"Report saved to {args.output}")
         return
 
@@ -310,7 +301,7 @@ def main():
         disable_colors()
     if hasattr(sys.stdout, "reconfigure"):  # avoid cp1252 garbling on Windows
         sys.stdout.reconfigure(encoding="utf-8")
-    run(args.kb)
+    run(args.kb, args.what_if)
 
 
 if __name__ == "__main__":
