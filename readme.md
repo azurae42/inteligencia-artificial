@@ -18,4 +18,4 @@ Los resultados/entregables de cada ejercicio se encuentra en su carpeta correspo
 | 7         | [Separar los blobs y volver a elegir $k$](<Entregas/07 Clustering K-Medias/Reporte.md>)                                                                                             |
 | 8         | [Q-learning en Cliff Walking](<Entregas/08 Q-Learning/Reporte.md>)                                                                                             |
 | 9         | [Encadenamiento en la biblioteca](<Entregas/09 Razonamiento Logico/Reporte.md>)                                                                                             |
-| 10        | [Cambiar la imagen de predicción en YOLO]                                                                                             |
+| 10        | [Cambiar la imagen de predicción en YOLO](<Entregas/10 Vision Computacional/Reporte.md>)                                                                                             |
